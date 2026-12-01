@@ -1,6 +1,6 @@
 # Botanical Drift
 
-A sticky, scroll-driven gallery for square photographs. Three columns move at different rates and expand as the gallery scrolls. The title stays centered at the beginning. The gallery supports wheel, touch, and keyboard scrolling and shows a regular grid when reduced motion is enabled. Embedded previews handle touch within their own scroll area.
+A sticky, scroll-driven gallery for square photographs. An oversized lead image opens the gallery before the three staggered columns drift into place. A progress rail tracks the viewer's position. The gallery supports wheel, touch, and keyboard scrolling and shows a regular grid when reduced motion is enabled. An embedded preview adds momentum when the viewer lifts their finger.
 
 Serve this folder with an HTTP server to try the example. For an integration, load `botanical-drift.css`, give the mount element a height, then call `mountBotanicalDrift(element, artwork)`. Each artwork entry takes a `src` and an `alt`. The function returns a cleanup callback.
 
