@@ -34,7 +34,7 @@ body { margin: 0; }
   font-size: clamp(11px, 2.6vw, 16px);
 }
 .shop-preview-dialog::backdrop { background: #39201665; }
-.shop-preview-dialog form { display: flex; justify-content: flex-end; }
+.shop-panel-actions { display: flex; justify-content: flex-end; }
 .shop-preview-dialog button {
   padding: 5px 8px;
   border: 1px solid currentColor;
