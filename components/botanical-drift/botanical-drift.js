@@ -49,6 +49,8 @@ export function mountBotanicalDrift(root, artwork, {title = ['Botanical', 'Drift
   root.append(viewport);
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Keep touch scrolling inside the gallery when the iframe's host has a fixed overlay.
+  const embeddedTouch = window.parent !== window ? enableEmbeddedTouch(viewport) : null;
   const startingHeights = [.08, .79, .18];
   const endingInsets = [.055, .17, .08];
   const centers = [.19, .5, .81];
@@ -109,7 +111,32 @@ export function mountBotanicalDrift(root, artwork, {title = ['Botanical', 'Drift
     viewport.removeEventListener('scroll', update);
     reducedMotion.removeEventListener('change', update);
     cancelAnimationFrame(frame);
+    embeddedTouch?.abort();
     viewport.remove();
     root.classList.remove('botanical-drift');
   };
+}
+
+function enableEmbeddedTouch(viewport) {
+  viewport.dataset.embedded = '';
+  const events = new AbortController();
+  const options = {signal: events.signal};
+  let finger = null;
+
+  viewport.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    finger = {id: event.pointerId, y: event.clientY};
+    viewport.setPointerCapture(event.pointerId);
+  }, options);
+  viewport.addEventListener('pointermove', event => {
+    if (event.pointerId !== finger?.id) return;
+    viewport.scrollTop += finger.y - event.clientY;
+    finger.y = event.clientY;
+  }, options);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    viewport.addEventListener(type, event => {
+      if (event.pointerId === finger?.id) finger = null;
+    }, options);
+  }
+  return events;
 }

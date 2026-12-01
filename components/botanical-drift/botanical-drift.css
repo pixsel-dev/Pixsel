@@ -16,6 +16,7 @@
   touch-action: pan-y pinch-zoom;
 }
 .drift-viewport::-webkit-scrollbar { display: none; }
+.drift-viewport[data-embedded] { touch-action: pinch-zoom; }
 
 .drift-viewport:focus-visible {
   outline: 1px solid var(--drift-line);
