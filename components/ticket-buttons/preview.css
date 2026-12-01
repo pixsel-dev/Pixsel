@@ -10,6 +10,7 @@ body { margin: 0; }
   place-items: center;
   min-height: 100svh;
   padding: 24px;
+  overflow: clip;
 }
 @media (max-height: 350px) {
   .ticket-demo { padding-block: clamp(6px, 4vh, 14px); }
