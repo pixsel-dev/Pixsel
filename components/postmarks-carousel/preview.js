@@ -1,17 +1,16 @@
 import {mountStampCarousel} from './stamp-carousel.js';
 
-const light = new URL('./assets/olive-light.webp', import.meta.url).href;
-const shade = new URL('./assets/olive-shade.webp', import.meta.url).href;
+const artworkBase = 'https://raw.githubusercontent.com/pixsel-dev/Pixsel/98ccad9225f1b713f929adf59b9096a78e126d07/components/botanical-drift/assets/';
 
 const artwork = [
-  {title: 'Canopy Falls', src: light, quadrant: [0, 0], alt: 'A narrow waterfall falls through an olive valley under a pale sky.'},
-  {title: 'Still Water', src: light, quadrant: [1, 0], alt: 'A pale moon lights a mountain lake and its wooded shoreline.'},
-  {title: 'First Flight', src: light, quadrant: [0, 1], alt: 'A crane flies low over terraced fields in the morning mist.'},
-  {title: 'Weathered Stone', src: light, quadrant: [1, 1], alt: 'Junipers grow between wind-carved rock formations.'},
-  {title: 'River Wake', src: shade, quadrant: [0, 0], alt: 'A rowboat draws a narrow wake through a winding river.'},
-  {title: 'Cloud Observatory', src: shade, quadrant: [1, 0], alt: 'A willow leans over a small stone observatory above a bank of fog.'},
-  {title: 'Meadow Light', src: shade, quadrant: [0, 1], alt: 'Light falls across terraced hills and a meadow of white lupines.'},
-  {title: 'Canopy Crossing', src: shade, quadrant: [1, 1], alt: 'A suspension footbridge spans a deep wooded canyon.'},
-];
+  ['cover.webp', 'Butterfly and cosmos', 'A cream butterfly resting on a coral cosmos flower'],
+  ['blue-morpho.webp', 'Blue morpho', 'A blue butterfly with open wings against soft lavender', .44],
+  ['anemone.webp', 'Mauve anemone', 'A mauve anemone with a dark center in pale light', .42],
+  ['tortoiseshell.webp', 'Tortoiseshell', 'An amber tortoiseshell butterfly among pale flowers', .47],
+  ['poppy.webp', 'Yellow poppy', 'A yellow poppy with translucent petals and orange stamens', .44],
+  ['sweet-pea.webp', 'Pink sweet pea', 'Pink sweet pea blossoms curved against a lilac background', .46],
+  ['swallowtail.webp', 'Swallowtail', 'A cream swallowtail with dark wing markings against soft green', .53],
+  ['cosmos.webp', 'Apricot cosmos', 'Apricot cosmos petals surrounding a bright yellow center', .45],
+].map(([file, title, alt, focus]) => ({title, src: new URL(file, artworkBase).href, alt, focus}));
 
 mountStampCarousel(document.querySelector('[data-carousel]'), artwork);
