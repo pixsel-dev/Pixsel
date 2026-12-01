@@ -11,3 +11,11 @@ body { margin: 0; }
   min-height: 100svh;
   padding: 24px;
 }
+@media (max-height: 350px) {
+  .ticket-demo { padding-block: clamp(6px, 4vh, 14px); }
+  .ticket-stack { gap: clamp(6px, 4vh, 14px); }
+  .ticket {
+    --ticket-height: min(61px, 26vh);
+    font-size: clamp(18px, 12vh, 30px);
+  }
+}
