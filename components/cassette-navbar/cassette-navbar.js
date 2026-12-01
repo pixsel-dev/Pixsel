@@ -31,22 +31,52 @@ export function mountCassetteNavbar(navbar) {
     menu.setAttribute('aria-hidden', String(!open));
   }
 
-  works.addEventListener('click', () => {
+  function toggleWorks() {
     const open = works.getAttribute('aria-expanded') === 'true';
     if (!open && works.getAttribute('aria-current') !== 'page') activate('#works');
     setOpen(!open);
-  });
+  }
 
-  navbar.addEventListener('click', event => {
-    const link = event.target.closest('a');
-    if (!link) return;
-    const hash = link.getAttribute('href');
-    if (hash?.startsWith('#') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-      event.preventDefault();
-      activate(hash);
+  function activateControl(control) {
+    if (control === works) {
+      toggleWorks();
+      return;
     }
+    const hash = control.getAttribute('href');
+    if (hash?.startsWith('#')) activate(hash);
     setOpen(false);
-    if (menu.contains(link)) works.focus({preventScroll: true});
+    if (menu.contains(control)) works.focus({preventScroll: true});
+  }
+
+  let touchPress;
+  let handledTap;
+  // A sandboxed preview can receive pointer events even when a touch click is suppressed.
+  if (sandboxed) {
+    navbar.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      const control = event.target.closest('button, a[href^="#"]');
+      if (control) touchPress = {control, id: event.pointerId, x: event.clientX, y: event.clientY};
+    });
+    navbar.addEventListener('pointercancel', event => {
+      if (touchPress?.id === event.pointerId) touchPress = undefined;
+    });
+    navbar.addEventListener('pointerup', event => {
+      if (touchPress?.id !== event.pointerId) return;
+      const {control, x, y} = touchPress;
+      touchPress = undefined;
+      if (!control.contains(event.target) || Math.hypot(event.clientX - x, event.clientY - y) > 12) return;
+      handledTap = {control, time: performance.now()};
+      activateControl(control);
+    });
+  }
+  navbar.addEventListener('click', event => {
+    const control = event.target.closest('button, a');
+    if (!control || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (control.getAttribute('href')?.startsWith('#')) {
+      event.preventDefault();
+    }
+    const followsTap = handledTap?.control === control && performance.now() - handledTap.time < 550;
+    if (event.detail === 0 || !followsTap) activateControl(control);
   });
 
   document.addEventListener('pointerdown', event => {
