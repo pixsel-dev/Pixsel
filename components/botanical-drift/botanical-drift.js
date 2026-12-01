@@ -2,38 +2,41 @@ const clamp = (value, minimum, maximum) => Math.max(minimum, Math.min(maximum, v
 const interpolate = (start, end, progress) => start + (end - start) * progress;
 const ease = value => value * value * (3 - 2 * value);
 const lanes = [
-  {startX: .16, endX: .145, startY: .415, endInset: .07, startWidth: .222, endWidth: .317, pace: .075},
-  {startX: .426, endX: .5, startY: .59, endInset: .13, startWidth: .218, endWidth: .3, pace: .16},
-  {startX: .763, endX: .855, startY: .196, endInset: .05, startWidth: .347, endWidth: .329, pace: -.065},
+  {startX: .163, endX: .137, startY: .29, endInset: .14, startWidth: .247, endWidth: .309, pace: .09},
+  {startX: .493, endX: .5, startY: .07, endInset: .1, startWidth: .318, endWidth: .343, pace: .15},
+  {startX: .827, endX: .868, startY: .21, endInset: .18, startWidth: .247, endWidth: .309, pace: -.075},
+];
+const portraitLanes = [
+  {startX: .248, endX: .229, startY: .158, endInset: .07, startWidth: .423, endWidth: .471, pace: .095},
+  {startX: .745, endX: .768, startY: .046, endInset: .13, startWidth: .423, endWidth: .471, pace: -.075},
+];
+const narrowLane = [
+  {startX: .5, endX: .5, startY: .055, endInset: .045, startWidth: .88, endWidth: .91, pace: .025},
 ];
 
 /** Mount a sticky, scroll-driven image gallery in a container with a defined height. */
-export function mountBotanicalDrift(root, artwork, {title = ['Botanical', 'Drift']} = {}) {
+export function mountBotanicalDrift(root, artwork, {title = 'Botanical Drift', cover = artwork[0]} = {}) {
   if (!root || !artwork.length) return () => {};
 
   const viewport = document.createElement('section');
   viewport.className = 'drift-viewport';
   viewport.tabIndex = 0;
-  viewport.setAttribute('aria-label', title.join(' '));
+  const label = Array.isArray(title) ? title.join(' ') : title;
+  viewport.setAttribute('aria-label', label);
+  viewport.setAttribute('aria-description', 'Scroll, swipe, or press Page Down to explore the gallery.');
   viewport.innerHTML = `
     <div class="drift-track">
       <div class="drift-stage">
         <h1 class="drift-heading"></h1>
-        <div class="drift-controls" aria-hidden="true">
-          <span class="drift-cue"><span class="drift-wheel">Scroll</span><span class="drift-touch">Swipe</span> to explore</span>
-          <span class="drift-progress"></span>
-        </div>
+        <button class="drift-restart" type="button" disabled>Back to cover</button>
+        <div class="drift-progress" aria-hidden="true"></div>
       </div>
     </div>
   `;
   const stage = viewport.querySelector('.drift-stage');
   const heading = viewport.querySelector('.drift-heading');
-  heading.append(title[0], ' ');
-  if (title[1]) {
-    const accent = document.createElement('em');
-    accent.textContent = title[1];
-    heading.append(accent);
-  }
+  const restart = viewport.querySelector('.drift-restart');
+  heading.textContent = label;
 
   const columns = Array.from({length: 3}, () => {
     const column = document.createElement('div');
@@ -41,16 +44,31 @@ export function mountBotanicalDrift(root, artwork, {title = ['Botanical', 'Drift
     stage.append(column);
     return column;
   });
-  for (const [index, item] of artwork.entries()) {
+  const photos = [cover, ...artwork.filter(item => item !== cover)];
+  const plates = photos.map(item => {
+    const ratio = item.ratio || 1;
     const image = document.createElement('img');
     image.src = item.src;
     image.alt = item.alt;
-    image.width = image.height = 900;
+    image.width = 900;
+    image.height = Math.round(900 / ratio);
     image.decoding = 'async';
     const frame = document.createElement('figure');
+    if (item === cover) frame.className = 'drift-cover-tile';
+    frame.style.setProperty('--plate-ratio', ratio);
     frame.append(image);
-    columns[[0, 2, 1][index % columns.length]].append(frame);
-  }
+    return {frame, ratio};
+  });
+
+  const openingImage = document.createElement('div');
+  openingImage.className = 'drift-cover';
+  openingImage.setAttribute('aria-hidden', 'true');
+  const openingPhoto = document.createElement('img');
+  openingPhoto.src = cover.src;
+  openingPhoto.alt = '';
+  openingPhoto.fetchPriority = 'high';
+  openingImage.append(openingPhoto);
+  stage.append(openingImage);
   root.classList.add('botanical-drift');
   root.append(viewport);
 
@@ -62,31 +80,43 @@ export function mountBotanicalDrift(root, artwork, {title = ['Botanical', 'Drift
   let distance = 0;
   let gap = 0;
   let baseSizes = [];
+  let layout;
+  let columnRatios = [];
   let target = 0;
   let progress = 0;
   let previousTime = 0;
   let frame = 0;
 
   function draw() {
-    const spread = ease(clamp(progress / .76, 0, 1));
-    const titleFade = ease(clamp((progress - .085) / .31, 0, 1));
+    const opening = ease(clamp(progress / .34, 0, 1));
+    const galleryProgress = clamp((progress - .32) / .68, 0, 1);
+    const spread = ease(galleryProgress);
+    const titleFade = ease(clamp((progress - .035) / .135, 0, 1));
     heading.style.opacity = 1 - titleFade;
-    heading.style.transform = `translate3d(0, ${-height * .115 * titleFade}px, 0)`;
+    heading.style.transform = `translate3d(0, ${-height * .09 * titleFade}px, 0)`;
+    restart.style.opacity = ease(clamp((progress - .87) / .11, 0, 1));
+    restart.disabled = progress < .91;
     stage.style.setProperty('--drift-progress', progress);
 
     columns.forEach((column, index) => {
       if (!column.childElementCount) return;
-      const lane = lanes[index];
+      const lane = layout[index];
       const baseSize = baseSizes[index];
       const endSize = Math.min(width * lane.endWidth, height * .7);
       const size = interpolate(baseSize, endSize, spread);
       const scale = size / baseSize;
-      const stack = (column.childElementCount * baseSize + (column.childElementCount - 1) * gap) * scale;
+      const stack = (columnRatios[index] * baseSize + (column.childElementCount - 1) * gap) * scale;
       const x = width * interpolate(lane.startX, lane.endX, spread) - size / 2;
       const endY = Math.min(-height * .06, height * (1 - lane.endInset) - stack);
-      const phase = progress + Math.sin(progress * Math.PI) * lane.pace;
+      const phase = galleryProgress + Math.sin(galleryProgress * Math.PI) * lane.pace;
       const y = interpolate(height * lane.startY, endY, phase);
       column.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      if (index === 0) {
+        const tileHeight = size / plates[0].ratio;
+        openingImage.style.inset = `${y * opening}px ${(width - x - size) * opening}px ${(height - y - tileHeight) * opening}px ${x * opening}px`;
+        openingImage.style.setProperty('--drift-cover-veil', 1 - opening);
+        openingImage.style.visibility = opening < 1 ? 'visible' : 'hidden';
+      }
     });
   }
 
@@ -106,13 +136,29 @@ export function mountBotanicalDrift(root, artwork, {title = ['Botanical', 'Drift
     if (!frame && target !== progress) frame = requestAnimationFrame(animate);
   }
 
+  function setLayout(next) {
+    if (layout === next) return;
+    layout = next;
+    stage.style.setProperty('--drift-columns', layout.length);
+    const groups = columns.map(() => []);
+    plates.forEach((plate, index) => groups[index % layout.length].push(plate));
+    columnRatios = groups.map(group => group.reduce((sum, plate) => sum + 1 / plate.ratio, 0));
+    columns.forEach((column, index) => column.replaceChildren(...groups[index].map(plate => plate.frame)));
+  }
+
   function measure() {
     cancelAnimationFrame(frame);
     frame = 0;
     previousTime = 0;
-    width = viewport.clientWidth;
-    height = viewport.clientHeight;
+    const measuredWidth = viewport.clientWidth;
+    const measuredHeight = viewport.clientHeight;
+    const resized = width !== measuredWidth || height !== measuredHeight;
+    const preserveProgress = resized && distance > 0;
+    width = measuredWidth;
+    height = measuredHeight;
     viewport.style.setProperty('--drift-height', `${height}px`);
+    const portrait = width < 560 || height > width * .92;
+    setLayout(height > width * 2.38 ? narrowLane : portrait ? portraitLanes : lanes);
     if (!width || !height || reducedMotion.matches) {
       heading.style.removeProperty('opacity');
       heading.style.removeProperty('transform');
@@ -120,10 +166,11 @@ export function mountBotanicalDrift(root, artwork, {title = ['Botanical', 'Drift
       return;
     }
     distance = Math.max(0, viewport.scrollHeight - height);
-    gap = clamp(width * .027, 9, 32);
-    baseSizes = lanes.map(lane => Math.min(width * lane.startWidth, height * .7));
+    if (preserveProgress) viewport.scrollTop = distance * progress;
+    gap = clamp(Math.max(width * .024, height * .022), 9, 36);
+    baseSizes = layout.map(lane => Math.min(width * lane.startWidth, height * .7));
     stage.style.setProperty('--drift-gap', `${gap}px`);
-    columns.forEach((column, index) => column.style.setProperty('--column-width', `${baseSizes[index]}px`));
+    columns.forEach((column, index) => column.style.setProperty('--column-width', `${baseSizes[index] ?? 0}px`));
     target = progress = distance ? clamp(viewport.scrollTop / distance, 0, 1) : 0;
     draw();
   }
@@ -132,6 +179,10 @@ export function mountBotanicalDrift(root, artwork, {title = ['Botanical', 'Drift
   resize.observe(viewport);
   viewport.addEventListener('scroll', update, {passive: true});
   reducedMotion.addEventListener('change', measure);
+  restart.addEventListener('click', () => {
+    viewport.focus({preventScroll: true});
+    viewport.scrollTop = 0;
+  });
   measure();
 
   return () => {

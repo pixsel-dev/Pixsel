@@ -1,12 +1,16 @@
 # Botanical Drift
 
-A sticky, scroll-driven gallery for square photographs. An oversized lead image opens the gallery before the three staggered columns drift into place. A progress rail tracks the viewer's position. The gallery supports wheel, touch, and keyboard scrolling and shows a regular grid when reduced motion is enabled. An embedded preview adds momentum when the viewer lifts their finger.
+A sticky, scroll-driven gallery. The full-screen cover folds into the first tile, revealing staggered columns of photographs. The gallery uses one column on narrow, tall screens, two on phones and portrait tablets, and three on wide screens. Wheel, touch, and keyboard scrolling work throughout. A regular grid appears when reduced motion is enabled.
 
-Serve this folder with an HTTP server to try the example. For an integration, load `botanical-drift.css`, give the mount element a height, then call `mountBotanicalDrift(element, artwork)`. Each artwork entry takes a `src` and an `alt`. The function returns a cleanup callback.
+Serve this folder with an HTTP server to try the example. For an integration, load `botanical-drift.css`, give the mount element a height, then call `mountBotanicalDrift(element, artwork, {cover, title})`. Each artwork entry takes a `src` and an `alt`. The cover uses the first artwork when omitted. The function returns a cleanup callback.
 
-The eight WebP tiles in `assets/` were generated with the built-in image tool from two contact sheets.
+The artwork in `assets/` was generated with the built-in image tool. Two contact sheets supply the eight gallery photographs, and a separate panorama supplies the cover.
 
 ## Image prompts
+
+### Full-screen cover
+
+Generate a single landscape 16:9 full-bleed fine-art analog macro photograph for a high-end botanical editorial website. The mood is luminous and tactile, real 35mm film, deliberately soft selective focus and a trace of optical motion blur, not a computer illustration. Composition is dramatically asymmetric: the leftmost 40 percent is open pale warm ivory with just a soft luminous haze, preserved as dark headline space. At center-right, a large porcelain-cream butterfly seen in profile is caught in the moment it lands on the upper edge of an oversized single dusty vermilion cosmos flower. Its translucent veins and tiny body are the one area of selective focus, and its wings catch warm apricot backlight. The huge coral petals sweep diagonally off the lower right edge, some fading beautifully out of focus. A soft russet stem extends toward the bottom edge, with quiet pale lavender bokeh in the upper right. Creamy neutral paper-white highlights, burnt rose and coral, soft honey, and a faint mauve undertone. Delicate photographic grain and realistic anatomies. The butterfly’s main features must be at about 65 percent of the frame width and 49 percent of the height, so a narrow portrait center-right crop still includes it. Avoid black backgrounds, overly saturated neon, clusters of flowers, generic stock-photo framing, graphic elements, typography, watermarks, borders, and any text.
 
 ### Flowers
 

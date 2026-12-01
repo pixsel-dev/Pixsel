@@ -11,4 +11,9 @@ const artwork = [
   ['swallowtail.webp', 'A cream swallowtail with smoky markings against soft green'],
 ].map(([file, alt]) => ({src: new URL(`./assets/${file}`, import.meta.url).href, alt}));
 
-mountBotanicalDrift(document.querySelector('[data-gallery]'), artwork);
+const cover = {
+  src: new URL('./assets/cover.webp', import.meta.url).href,
+  alt: 'A translucent cream butterfly resting on a coral flower in soft afternoon light',
+};
+
+mountBotanicalDrift(document.querySelector('[data-gallery]'), artwork, {cover, title: 'Flowers & butterflies'});
