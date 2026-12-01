@@ -1,0 +1,194 @@
+.botanical-drift {
+  --drift-paper: #f2ece2;
+  --drift-ink: #2d211c;
+  --drift-line: #8a493d;
+  height: 100%;
+  min-height: 0;
+  background: var(--drift-paper);
+  color: var(--drift-ink);
+}
+
+.drift-viewport {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y pinch-zoom;
+}
+.drift-viewport::-webkit-scrollbar { display: none; }
+.drift-viewport[data-embedded] { touch-action: pinch-zoom; }
+
+.drift-viewport:focus-visible {
+  outline: 1px solid var(--drift-line);
+  outline-offset: -4px;
+}
+
+.drift-track { height: 365%; }
+
+.drift-stage {
+  position: sticky;
+  inset-block-start: 0;
+  container-type: size;
+  isolation: isolate;
+  height: var(--drift-height, 100vh);
+  overflow: clip;
+}
+
+.drift-column {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  width: var(--column-width);
+  gap: var(--drift-gap, 24px);
+  transform-origin: top left;
+  will-change: transform;
+}
+.drift-column:empty { display: none; }
+
+.drift-column figure {
+  aspect-ratio: var(--plate-ratio, 1);
+  overflow: hidden;
+  margin: 0;
+  background: #e9dfd5;
+}
+.drift-column img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.drift-cover {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  background: #f0ddc9;
+  pointer-events: none;
+}
+
+.drift-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.drift-cover img, .drift-cover-tile img { object-position: 64% 50%; }
+
+.drift-cover::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #f5e7d641, transparent 60%);
+  opacity: var(--drift-cover-veil, 1);
+  content: '';
+}
+
+.drift-heading {
+  position: absolute;
+  z-index: 2;
+  inset: 28% auto auto max(5.8%, env(safe-area-inset-left));
+  width: max-content;
+  margin: 0;
+  color: var(--drift-ink);
+  font: 500 clamp(23px, 3.15vw, 42px)/1.15 system-ui, sans-serif;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.drift-restart {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: max(4.6%, env(safe-area-inset-bottom));
+  inset-inline-end: max(4.6%, env(safe-area-inset-right));
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 0;
+  background: var(--drift-paper);
+  color: var(--drift-ink);
+  font: 600 clamp(12px, 1.05vw, 15px)/1.2 system-ui, sans-serif;
+  text-decoration: underline;
+  text-decoration-color: #8a493d80;
+  text-underline-offset: .48em;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.drift-restart:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
+.drift-restart:hover { text-decoration-color: currentColor; }
+.drift-restart:disabled { pointer-events: none; }
+
+.drift-restart::after {
+  display: inline-block;
+  width: .38em;
+  height: .38em;
+  margin-inline-start: .72em;
+  transform: rotate(225deg);
+  border: solid var(--drift-line);
+  border-width: 0 1px 1px 0;
+  content: '';
+}
+
+.drift-progress {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  height: 2px;
+  background: #e4d7c236;
+  pointer-events: none;
+}
+
+.drift-progress::after {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--drift-progress, 0));
+  transform-origin: left center;
+  background: var(--drift-line);
+  content: '';
+}
+
+@container (max-aspect-ratio: 1 / 1) {
+  .drift-heading {
+    inset-block-start: 15.5%;
+    font-size: clamp(23px, 5.3vw, 38px);
+  }
+  .drift-cover img, .drift-cover-tile img { object-position: 66% 50%; }
+  .drift-cover::after {
+    background: linear-gradient(180deg, #f4e5d65e, transparent 41%, transparent 76%, #f0ddc962);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-track { height: auto; }
+  .drift-stage {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(var(--drift-columns, 3), minmax(0, 1fr));
+    gap: clamp(8px, 2vw, 24px);
+    height: auto;
+    padding: clamp(10px, 3vw, 40px);
+    container-type: normal;
+    overflow: visible;
+  }
+  .drift-column {
+    position: static;
+    align-content: start;
+    width: auto;
+    gap: clamp(8px, 2vw, 24px);
+    transform: none;
+  }
+  .drift-heading {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: auto;
+    margin: .08em 0 .16em;
+    font-size: clamp(23px, 4vw, 36px);
+    opacity: 1;
+    transform: none;
+  }
+  .drift-cover, .drift-restart, .drift-progress { display: none; }
+}

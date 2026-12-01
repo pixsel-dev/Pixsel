@@ -1,0 +1,3 @@
+Integrate the Sticky Scroll Gallery into my project. Reuse `mountBotanicalDrift` from `botanical-drift.js` and load `botanical-drift.css`. Give the gallery a defined height and supply images with descriptive alt text.
+
+Open with a full-screen cover and a short, plain title. As the user scrolls, fold the cover into a square tile that matches the other photos in its row. Use one, two, or three columns based on the available space. Keep the eased scroll, progress line, and keyboard and touch controls. Preserve scroll position on resize. For reduced motion, show the images in a regular scrollable grid. Call the returned cleanup function on unmount.
