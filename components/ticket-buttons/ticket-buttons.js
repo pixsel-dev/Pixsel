@@ -113,12 +113,35 @@ export function mountTicketButtons(demo) {
     }
   }
 
-  demo.addEventListener('click', event => {
-    const ticket = event.target.closest('.ticket');
-    if (!ticket) return;
-
+  function selectTicket(ticket) {
     const wasSelected = ticket.getAttribute('aria-pressed') === 'true';
     demo.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
     ticket.setAttribute('aria-pressed', String(!wasSelected));
+  }
+
+  let touchPress;
+  let handledTap;
+  // Handle the tap directly in embedded previews and ignore its follow-up click.
+  demo.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    const ticket = event.target.closest('.ticket');
+    if (ticket) touchPress = {ticket, id: event.pointerId, x: event.clientX, y: event.clientY};
+  });
+  demo.addEventListener('pointercancel', event => {
+    if (touchPress?.id === event.pointerId) touchPress = undefined;
+  });
+  demo.addEventListener('pointerup', event => {
+    if (touchPress?.id !== event.pointerId) return;
+    const {ticket, x, y} = touchPress;
+    touchPress = undefined;
+    if (event.target.closest('.ticket') !== ticket || Math.hypot(event.clientX - x, event.clientY - y) > 12) return;
+    handledTap = {ticket, time: performance.now()};
+    selectTicket(ticket);
+  });
+  demo.addEventListener('click', event => {
+    const ticket = event.target.closest('.ticket');
+    if (!ticket) return;
+    const followsTap = handledTap?.ticket === ticket && performance.now() - handledTap.time < 550;
+    if (event.detail === 0 || !followsTap) selectTicket(ticket);
   });
 }
