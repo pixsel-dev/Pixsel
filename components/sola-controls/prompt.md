@@ -1,0 +1,1 @@
+Reuse the animated shop navigation in my project. Load shop-navigation.css and call mountShopNavigation on the wrapper with an onSelect callback. Add data-view to each button and use the callback to open its destination in the existing app. Keep the dot grid, staggered arrow reveal, label roll, keyboard focus, and reduced-motion behavior.

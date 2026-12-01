@@ -1,0 +1,68 @@
+.pull-cord-card { min-width: 0; }
+.pull-cord-photo {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #ead9c4;
+}
+.pull-cord-photo img, .pull-cord-glow, .pull-cord-wire {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pull-cord-photo img { object-fit: cover; transition: filter .65s ease; }
+.pull-cord-glow {
+  z-index: 1;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity .28s ease;
+}
+.pull-cord-photo[data-on] img { filter: brightness(.71) saturate(.91); }
+.pull-cord-photo[data-on] .pull-cord-glow { opacity: 1; transition-duration: .72s; }
+.pull-cord-wire { z-index: 2; pointer-events: none; }
+.pull-cord-wire path { fill: none; stroke: #594735; stroke-width: 1; }
+.pull-cord-wire path + path {
+  stroke: #ecd5a1;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: .1 5;
+}
+.pull-cord-button {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.pull-cord-button:active { cursor: grabbing; }
+.pull-cord-button:focus-visible { outline: 2px solid #fff4cb; outline-offset: -4px; }
+.pull-cord-button span {
+  width: clamp(6px, 1cqw, 12px);
+  aspect-ratio: .56;
+  border: 1px solid #79613c;
+  border-radius: 36% 36% 44% 44%;
+  background: linear-gradient(90deg, #675135, #f1d99f 38%, #9e8455 72%, #4b3626);
+  box-shadow: 1px 2px 4px #321c3566;
+}
+.pull-cord-button:hover span { filter: brightness(1.23); }
+.pull-cord-caption { padding: clamp(3px, .95cqw, 14px) 0 0; }
+.pull-cord-name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1px 4px; }
+.pull-cord-name h2 { margin: 0; font: 600 clamp(15px, 3.2cqw, 54px)/1 Georgia, serif; letter-spacing: -.04em; }
+.pull-cord-price, .pull-cord-state { font-size: clamp(9px, 1.25cqw, 18px); }
+.pull-cord-state { margin: 3px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .pull-cord-photo img, .pull-cord-photo .pull-cord-glow { transition: none; }
+}
