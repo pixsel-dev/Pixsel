@@ -16,4 +16,4 @@ const cover = {
   alt: 'A translucent cream butterfly resting on a coral flower in soft afternoon light',
 };
 
-mountBotanicalDrift(document.querySelector('[data-gallery]'), artwork, {cover, title: 'Flowers & butterflies'});
+mountBotanicalDrift(document.querySelector('[data-gallery]'), artwork, {cover});

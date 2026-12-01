@@ -1,4 +1,4 @@
-# Botanical Drift
+# Sticky Scroll Gallery
 
 A sticky, scroll-driven gallery. The full-screen cover folds into the first tile, revealing staggered columns of photographs. The gallery uses one column on narrow, tall screens, two on phones and portrait tablets, and three on wide screens. Wheel, touch, and keyboard scrolling work throughout. A regular grid appears when reduced motion is enabled.
 

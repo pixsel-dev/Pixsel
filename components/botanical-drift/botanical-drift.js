@@ -15,7 +15,7 @@ const narrowLane = [
 ];
 
 /** Mount a sticky, scroll-driven image gallery in a container with a defined height. */
-export function mountBotanicalDrift(root, artwork, {title = 'Botanical Drift', cover = artwork[0]} = {}) {
+export function mountBotanicalDrift(root, artwork, {title = 'Sticky Scroll Gallery', cover = artwork[0]} = {}) {
   if (!root || !artwork.length) return () => {};
 
   const viewport = document.createElement('section');
