@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Ticket buttons</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./ticket-buttons.css">
+  <link rel="stylesheet" href="./preview.css">
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <main class="ticket-demo">
+    <div class="ticket-stack" role="group" aria-label="Ticket buttons">
+      <button class="ticket ticket--explore" type="button" aria-pressed="false">
+        <span class="ticket-stub" aria-hidden="true"><span class="ticket-icon"></span></span>
+        <span class="ticket-panel">
+          <span class="ticket-label"><span class="ticket-label-track"><span>Explore</span><span aria-hidden="true">Explore</span></span></span>
+          <span class="ticket-mark" aria-hidden="true"><span class="ticket-arrow"></span><span class="ticket-check"></span></span>
+        </span>
+      </button>
+      <button class="ticket ticket--remix" type="button" aria-pressed="false">
+        <span class="ticket-stub" aria-hidden="true"><span class="ticket-icon"></span></span>
+        <span class="ticket-panel">
+          <span class="ticket-label"><span class="ticket-label-track"><span>Remix</span><span aria-hidden="true">Remix</span></span></span>
+          <span class="ticket-mark" aria-hidden="true"><span class="ticket-arrow"></span><span class="ticket-check"></span></span>
+        </span>
+      </button>
+      <button class="ticket ticket--collect" type="button" aria-pressed="false">
+        <span class="ticket-stub" aria-hidden="true"><span class="ticket-icon"></span></span>
+        <span class="ticket-panel">
+          <span class="ticket-label"><span class="ticket-label-track"><span>Collect</span><span aria-hidden="true">Collect</span></span></span>
+          <span class="ticket-mark" aria-hidden="true"><span class="ticket-arrow"></span><span class="ticket-check"></span></span>
+        </span>
+      </button>
+    </div>
+  </main>
+</body>
+</html>

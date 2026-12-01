@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "DM Mono Portfolio";
+  src: url("./dm-mono-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+:root {
+  background: #fff;
+  color-scheme: light;
+}
+body { margin: 0; }
+.button-preview {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.work-view-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: .25rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: 400 .65rem/1.2 "DM Mono Portfolio", "Courier New", Courier, monospace;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.work-view-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 1.875rem;
+  right: 1.875rem;
+  height: 1.5rem;
+  transform: translateY(-50%);
+  background: #222321;
+}
+.work-button-part {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: .9rem;
+  border-radius: .5625rem;
+  background: #222321;
+}
+.work-word-window {
+  display: block;
+  height: 1.2em;
+  overflow: hidden;
+}
+.work-word-roll {
+  display: block;
+  transition: transform .55s cubic-bezier(.22,.75,.2,1);
+}
+.work-word-roll > span {
+  display: block;
+  height: 1.2em;
+  white-space: nowrap;
+}
+.work-view-button:focus-visible {
+  outline: .15rem solid #b94835;
+  outline-offset: .2rem;
+}
+.work-view-button:focus-visible .work-word-roll { transform: translateY(-50%); }
+@media (hover: hover) {
+  .work-view-button:hover .work-word-roll { transform: translateY(-50%); }
+}
+@media (max-width: 40rem) {
+  .work-button-part { padding-inline: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-word-roll { transition: none; }
+}

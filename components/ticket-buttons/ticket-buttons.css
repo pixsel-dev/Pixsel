@@ -1,0 +1,208 @@
+.ticket-stack {
+  display: grid;
+  gap: clamp(14px, 2vw, 22px);
+  width: min(100%, 372px);
+}
+.ticket {
+  --ticket-height: clamp(61px, 13vw, 90px);
+  --ticket-radius: calc(var(--ticket-height) * .22);
+  --neck-gap: clamp(9px, 2vw, 12px);
+  --label-line: 1.26em;
+  --ink: #121315;
+  --engaged: 0;
+  --ease: cubic-bezier(.22, .83, .25, 1.12);
+  --stretch-transition: .58s cubic-bezier(.22, .88, .28, 1.2);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ticket-height) minmax(0, 1fr);
+  gap: var(--neck-gap);
+  width: 100%;
+  min-height: var(--ticket-height);
+  border: 0;
+  border-radius: var(--ticket-radius);
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-family: inherit;
+  font-size: clamp(30px, 7.8vw, 54px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.055em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  animation: ticket-arrive .55s cubic-bezier(.21, .76, .24, 1) both;
+  transition: scale .24s var(--ease);
+}
+.ticket--explore { --paper: #9ed9ff; --arrival: 40ms; }
+.ticket--remix { --paper: #ffe096; --arrival: 105ms; }
+.ticket--collect { --paper: #ffaeca; --arrival: 170ms; }
+.ticket { animation-delay: var(--arrival); }
+@keyframes ticket-arrive {
+  from { translate: 0 15px; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+.ticket:is(:focus-visible, [aria-pressed="true"]) { --engaged: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .ticket:hover { --engaged: 1; }
+}
+.ticket:focus-visible { outline: 2px solid var(--paper); outline-offset: 9px; }
+.ticket:active { scale: .963; }
+.ticket-outline {
+  position: absolute;
+  --outline-bleed: 20px;
+  inset: calc(-1 * var(--outline-bleed));
+  width: calc(100% + 2 * var(--outline-bleed));
+  height: calc(100% + 2 * var(--outline-bleed));
+  pointer-events: none;
+}
+.ticket-stub, .ticket-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 100%;
+  border-radius: var(--ticket-radius);
+  background: var(--paper);
+  transition: transform var(--stretch-transition);
+}
+.ticket[data-drawn] :is(.ticket-stub, .ticket-panel) { background: transparent; }
+.ticket-stub {
+  display: grid;
+  place-items: center;
+  transform-origin: right center;
+  transform: translateX(calc(-9px * var(--engaged))) rotate(calc(-6deg * var(--engaged)));
+}
+.ticket-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-inline: clamp(15px, 2vw, 21px);
+  transform-origin: left center;
+  transform: translateX(calc(10px * var(--engaged)));
+}
+.ticket-label {
+  display: block;
+  height: var(--label-line);
+  overflow: hidden;
+  line-height: var(--label-line);
+}
+.ticket-label-track {
+  display: grid;
+  transform: translateY(calc(-50% * var(--engaged)));
+  transition: transform .42s cubic-bezier(.2, .73, .22, 1);
+}
+.ticket-label-track > span { height: var(--label-line); overflow: clip; }
+.ticket-icon {
+  --icon-size: calc(var(--ticket-height) * .54);
+  --stroke: clamp(2.5px, .38vw, 4px);
+  position: relative;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+.ticket-icon::before, .ticket-icon::after {
+  position: absolute;
+  display: block;
+  content: "";
+  transition: transform .5s var(--ease);
+}
+.ticket--explore .ticket-icon::before {
+  inset: 4%;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 50%;
+}
+.ticket--explore .ticket-icon::after {
+  inset: 18%;
+  background: var(--ink);
+  clip-path: polygon(50% 1%, 71% 50%, 50% 99%, 29% 50%);
+  transform: rotate(calc(39deg + 112deg * var(--engaged))) scale(calc(1 + .13 * var(--engaged)));
+}
+.ticket--remix .ticket-icon::before, .ticket--remix .ticket-icon::after {
+  width: 57%;
+  height: 57%;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 5px;
+}
+.ticket--remix .ticket-icon::before {
+  top: 6%;
+  left: 6%;
+  transform: translate(calc(-2px * var(--engaged)), calc(-2px * var(--engaged))) rotate(calc(-12deg - 14deg * var(--engaged)));
+}
+.ticket--remix .ticket-icon::after {
+  right: 4%;
+  bottom: 4%;
+  background: var(--paper);
+  transform: translate(calc(2px * var(--engaged)), calc(2px * var(--engaged))) rotate(calc(9deg + 21deg * var(--engaged)));
+}
+.ticket--collect .ticket-icon::before {
+  inset: 5% 17% 3%;
+  border-radius: 3px 3px 0 0;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  transform: translateY(calc(-3px * var(--engaged))) rotate(calc(14deg * var(--engaged)));
+}
+.ticket--collect .ticket-icon::after {
+  inset: 19% 30% auto;
+  height: var(--stroke);
+  border-radius: 2px;
+  background: var(--paper);
+  transform: translateY(calc(-3px * var(--engaged))) rotate(calc(14deg * var(--engaged)));
+}
+.ticket-mark {
+  position: relative;
+  flex: 0 0 clamp(18px, 5vw, 25px);
+  height: clamp(18px, 5vw, 25px);
+}
+.ticket-arrow, .ticket-check {
+  position: absolute;
+  inset: 0;
+  transition: transform .43s var(--ease), opacity .22s ease;
+}
+.ticket-arrow {
+  opacity: var(--engaged);
+  transform: translateX(calc(-9px + 9px * var(--engaged)));
+}
+.ticket-arrow::before, .ticket-arrow::after, .ticket-check::before {
+  position: absolute;
+  content: "";
+}
+.ticket-arrow::before {
+  top: calc(50% - 1px);
+  left: 12%;
+  width: 69%;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.ticket-arrow::after {
+  top: 50%;
+  right: 17%;
+  width: 38%;
+  height: 38%;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: translateY(-50%) rotate(45deg);
+}
+.ticket-check {
+  opacity: 0;
+  transform: scale(.4) rotate(-26deg);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+}
+.ticket-check::before {
+  top: 43%;
+  left: 50%;
+  width: 44%;
+  height: 24%;
+  border-left: 2px solid;
+  border-bottom: 2px solid;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.ticket[aria-pressed="true"] .ticket-arrow { opacity: 0; transform: translateX(7px); }
+.ticket[aria-pressed="true"] .ticket-check { opacity: 1; transform: scale(1) rotate(0deg); }
+@media (prefers-reduced-motion: reduce) {
+  .ticket, .ticket *, .ticket *::before, .ticket *::after { animation: none; transition: none; }
+  .ticket { --engaged: 0 !important; }
+  .ticket:active { scale: 1; }
+}
