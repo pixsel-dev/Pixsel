@@ -1,0 +1,3 @@
+Integrate the supplied Reaction Trail into my project. Load `image-trail.css` and reuse `createImageTrail` from `image-trail.js`. Attach it to a positioned, focusable surface and configure the images in code. Use the provided transparent sticker sheets or my own images. For a 2×2 sheet, pass a zero-based quadrant for each sticker.
+
+Make stickers appear at even intervals along mouse movement or touch drag and fade out smoothly. Keyboard arrows should draw a trail on the focused canvas. Use a full-screen black canvas with the title at the top and a movement hint at the bottom. Keep the image list in code, keep the artwork decorative for assistive technology, respect reduced motion, and call `destroy()` when the surface unmounts.

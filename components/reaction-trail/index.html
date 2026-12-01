@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Reaction Trail</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" href="./assets/photo-reactions.webp">
+  <link rel="preload" as="image" href="./assets/drawn-reactions.webp">
+  <link rel="stylesheet" href="./image-trail.css">
+  <link rel="stylesheet" href="./preview.css">
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <main class="reaction-surface" tabindex="0" aria-labelledby="reaction-title" aria-describedby="reaction-help">
+    <h1 id="reaction-title" class="reaction-title">Reaction Trail</h1>
+    <div class="sticker-preview" aria-hidden="true"></div>
+    <p id="reaction-help" class="reaction-hint">
+      <span class="cursor-hint">Move your cursor</span>
+      <span class="touch-hint">Drag to draw</span>
+      <span class="keyboard-hint">Use the arrow keys to draw.</span>
+    </p>
+    <noscript><p>Enable JavaScript to draw a trail.</p></noscript>
+  </main>
+</body>
+</html>

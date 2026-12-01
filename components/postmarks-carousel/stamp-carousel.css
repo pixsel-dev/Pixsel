@@ -1,0 +1,58 @@
+.art-carousel {
+  display: grid;
+  grid-template-rows: minmax(216px, 1fr) auto;
+  min-width: 0;
+}
+
+.art-stage {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+  touch-action: pinch-zoom;
+}
+
+.art-stage:focus-visible { outline: none; }
+.art-stage:focus-visible + .art-instruction { text-decoration: underline; text-underline-offset: .35em; }
+
+.art-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 clamp(12px, 2vw, 27px), #000 calc(100% - clamp(12px, 2vw, 27px)), transparent); /* taste-skill-ignore: viewport edge mask */
+}
+
+.art-fallback {
+  width: min(61%, 900px);
+  aspect-ratio: 16 / 9;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.art-carousel [hidden] { display: none; }
+
+.art-instruction {
+  margin: 0;
+  padding: 6px 16px clamp(18px, 4.8vh, 48px);
+  color: #dededb;
+  font-size: 15px;
+  text-align: center;
+}
+
+.art-announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .art-fallback { width: 89%; }
+}

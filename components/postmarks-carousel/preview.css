@@ -1,0 +1,29 @@
+:root {
+  --preview-gutter: clamp(16px, 3.1vw, 56px);
+  font-family: Pally, sans-serif;
+  font-weight: 500;
+  color: #fff;
+  background: #000;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 100svh;
+  margin: 0;
+}
+
+.preview-masthead {
+  padding: clamp(16px, 3.6vh, 36px) var(--preview-gutter) 0;
+}
+
+.preview-masthead h1 {
+  margin: 0;
+  font: 500 clamp(28px, 4.2vw, 62px)/1.02 Neco, Georgia, serif;
+  letter-spacing: -.045em;
+}
+
+.preview-main { display: grid; min-width: 0; }
