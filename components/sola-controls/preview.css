@@ -1,0 +1,49 @@
+:root {
+  --shop-paper: #f8f1e4;
+  --shop-ink: #bd321f;
+  background: var(--shop-paper);
+  color: var(--shop-ink);
+  font-family: "DM Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shop-preview {
+  container-type: inline-size;
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: clamp(12px, 14vh, 170px);
+  padding-inline: clamp(8px, 4vw, 64px);
+  font-size: clamp(11px, 2.15vw, 38px);
+}
+.shop-preview-nav { display: flex; flex-wrap: wrap; gap: 0 clamp(10px, 5cqw, 100px); justify-content: center; }
+.shop-preview .shop-motion-primary { font-size: clamp(14px, 2.7cqw, 48px); }
+.shop-preview-dialog {
+  max-width: min(440px, 88vw);
+  max-height: 86dvh;
+  padding: clamp(11px, 3vw, 24px);
+  overflow: auto;
+  border: 1px solid #cc6d56;
+  border-radius: 5px;
+  background: var(--shop-paper);
+  color: var(--shop-ink);
+  font-size: clamp(11px, 2.6vw, 16px);
+}
+.shop-preview-dialog::backdrop { background: #39201665; }
+.shop-panel-actions { display: flex; justify-content: flex-end; }
+.shop-preview-dialog button {
+  padding: 5px 8px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.shop-preview-dialog h1 { margin: .2em 0; font-size: 1.4em; }
+.shop-preview-dialog p { margin: .6em 0 0; line-height: 1.45; }
+@media (max-width: 360px) { .shop-preview-nav { column-gap: 7px; } }

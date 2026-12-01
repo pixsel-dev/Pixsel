@@ -1,0 +1,77 @@
+.shop-motion-button {
+  --dot-size: clamp(2px, .37cqw, 7px);
+  --dot-step: calc(var(--dot-size) * 1.9);
+  --dot-window: calc(var(--dot-step) * 4 + var(--dot-size));
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: clamp(7px, 2cqw, 34px);
+  padding: 6px 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--shop-ink, #bd321f);
+  font: inherit;
+  letter-spacing: .015em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.shop-motion-primary {
+  padding: clamp(8px, 2.6cqw, 42px) clamp(14px, 2.4cqw, 39px);
+  border-radius: clamp(5px, .8cqw, 16px);
+  background: var(--shop-ink, #bd321f);
+  color: var(--shop-paper, #f8f1e4);
+}
+
+.shop-motion-button:focus-visible {
+  outline: 2px solid var(--shop-ink, #bd321f);
+  outline-offset: 4px;
+}
+
+.shop-motion-label { overflow: hidden; line-height: 1.4; }
+.shop-motion-label > span { display: block; }
+.shop-motion-icon {
+  position: relative;
+  flex: none;
+  width: var(--dot-window);
+  height: var(--dot-window);
+  overflow: hidden;
+}
+.shop-motion-grid, .shop-motion-arrow { position: absolute; inset: 0; }
+.shop-motion-grid {
+  display: grid;
+  grid-template-columns: repeat(5, var(--dot-size));
+  gap: calc(var(--dot-step) - var(--dot-size));
+}
+.shop-motion-icon i {
+  display: block;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .27s ease;
+  transition-delay: var(--delay);
+}
+.shop-motion-grid i.is-edge { opacity: .26; }
+.shop-motion-arrow i {
+  position: absolute;
+  left: calc(var(--dot-step) * var(--x));
+  top: calc(var(--dot-step) * var(--y));
+  opacity: 0;
+  transform: translateX(calc(-1 * var(--dot-window)));
+}
+
+.shop-motion-button:is(:hover, :focus-visible, :active) .shop-motion-grid i { opacity: 0; transform: translateY(calc(-1 * var(--dot-window))); }
+.shop-motion-button:is(:hover, :focus-visible, :active) .shop-motion-arrow i { opacity: 1; transform: none; }
+.shop-motion-button:is(:hover, :focus-visible) .shop-motion-label > span { animation: shop-label-roll .55s cubic-bezier(.22, 1, .36, 1); }
+
+@keyframes shop-label-roll {
+  43% { transform: translateY(-110%); opacity: 0; }
+  44% { transform: translateY(110%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-motion-icon i { transition: none; }
+  .shop-motion-button:is(:hover, :focus-visible) .shop-motion-label > span { animation: none; }
+}

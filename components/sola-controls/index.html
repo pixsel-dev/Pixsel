@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animated shop navigation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./shop-navigation.css">
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <main class="shop-preview">
+    <nav aria-label="Shop navigation" class="shop-preview-nav">
+      <button type="button" class="shop-motion-button" data-view="shop">Shop lamps</button>
+      <button type="button" class="shop-motion-button" data-view="studio">The studio</button>
+      <button type="button" class="shop-motion-button" data-view="stories">Stories</button>
+    </nav>
+    <button type="button" class="shop-motion-button shop-motion-primary" data-view="shop">Shop now</button>
+    <dialog class="shop-preview-dialog" aria-labelledby="shop-panel-title">
+      <div class="shop-panel-actions"><button type="button" autofocus>Close</button></div>
+      <h1 id="shop-panel-title"></h1>
+      <p></p>
+    </dialog>
+  </main>
+</body>
+</html>
