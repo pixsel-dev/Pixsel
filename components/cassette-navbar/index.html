@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d5d2cb">
+  <title>Cassette navbar</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./cassette-navbar.css">
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <main class="preview-stage">
+    <nav class="cassette-navbar" aria-label="Main navigation">
+      <a class="nav-key" href="#about" data-section="about">
+        <span class="key-indicator" aria-hidden="true"></span><span>About</span>
+      </a>
+      <div class="works-slot">
+        <button class="nav-key works-key" type="button" data-section="works" aria-current="page" aria-expanded="false" aria-controls="works-categories">
+          <span class="key-indicator" aria-hidden="true"></span>
+          <span class="works-label">Works <span class="works-chevron" aria-hidden="true"></span></span>
+        </button>
+        <ul id="works-categories" class="works-menu" aria-label="Work categories" inert aria-hidden="true">
+          <li><a href="#clients"><span aria-hidden="true">1</span>Clients</a></li>
+          <li><a href="#experiments"><span aria-hidden="true">2</span>Experiments</a></li>
+          <li><a href="#ai"><span aria-hidden="true">3</span>AI &amp; Machine Learning</a></li>
+        </ul>
+      </div>
+      <a class="nav-key" href="#skills" data-section="skills">
+        <span class="key-indicator" aria-hidden="true"></span><span>Skills</span>
+      </a>
+      <a class="nav-key" href="#contact" data-section="contact">
+        <span class="key-indicator" aria-hidden="true"></span><span>Contact</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

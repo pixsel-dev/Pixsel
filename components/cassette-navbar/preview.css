@@ -1,0 +1,50 @@
+@font-face {
+  font-family: Erode;
+  src: url("https://cdn.fontshare.com/wf/D7VESJV4FFHSHNE2EEZ6KB4HZX56LNL6/FTJIXQI4AA2BQVKSC2JJO2XDBG3WG7YU/AL47FDSJFHTXHQ4H2QPW6HPE5NZMJPEX.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --paper: #d5d2cb;
+  --ink: #191a17;
+  --steel-blue: #527484;
+  --light: #f0eccb;
+  --timing: cubic-bezier(.22, .8, .25, 1);
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 16px/1.25 Erode, Georgia, serif;
+}
+body { margin: 0; }
+.preview-stage {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  min-height: 100svh;
+  padding: clamp(18px, calc(50svh - 110px), 300px) 16px 12px;
+}
+.preview-stage::after {
+  content: "";
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: url("./grain.webp");
+  opacity: .38;
+}
+@media (max-height: 300px) {
+  .preview-stage { padding: 8px 12px; }
+  .preview-stage .cassette-navbar { padding: 5px; }
+  .preview-stage .nav-key { min-height: 42px; padding-block: 5px; }
+  .preview-stage .works-menu {
+    top: calc(100% + 7px);
+    max-height: calc(100svh - 74px);
+    padding: 4px;
+    gap: 2px;
+    overflow: auto;
+  }
+  .preview-stage .works-menu a { min-height: clamp(26px, 16svh, 44px); padding-block: 4px; }
+}
