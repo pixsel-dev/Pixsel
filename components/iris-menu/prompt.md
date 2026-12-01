@@ -1,0 +1,1 @@
+Build a monochrome navigation menu that opens with a circular reveal from the Menu button, expanding far enough to fill the entire container. Stagger the navigation items, close the menu on selection or Escape, and restore focus to the toggle. Keep the closed state black and the open state white.

@@ -1,0 +1,17 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  --ease: cubic-bezier(.22, .78, .22, 1);
+  --spring: cubic-bezier(.21, .76, .28, 1.16);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.stage { position: relative; isolation: isolate; height: 100dvh; overflow: hidden; container-type: size; }
+button { font: inherit; }
+.stage button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.stage button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.nav-key { border: 0; background: transparent; color: inherit; white-space: nowrap; }
+.nav-key:active { scale: .97; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}

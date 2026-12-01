@@ -1,0 +1,95 @@
+.glyph { position: relative; width: 24px; height: 24px; flex: 0 0 24px; display: block; }
+.line-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  translate: -50% -50%;
+  background: currentColor;
+  -webkit-mask: var(--icon-mask) center / contain no-repeat;
+  mask: var(--icon-mask) center / contain no-repeat;
+}
+
+/* Wave Dock */
+@property --dock-rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 112deg;
+}
+@keyframes dock-rim {
+  to { --dock-rim-angle: 472deg; }
+}
+.stage--dock {
+  background: #000; color: #fff;
+  border: 1px solid #49494c;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 6px #101011, inset 0 0 0 7px #28282a;
+}
+.stage--dock :is(.study-nav, .dock-key-face) {
+  --dock-rim-angle: 112deg;
+  --dock-rim: conic-gradient(from var(--dock-rim-angle),
+    #45464b, #8b8d96 9%, #d6d8df 13%, #fff 15%, #aeb1bf 17%,
+    #555760 21%, #28292d 27%, #56565e 43%, #9a9da9 53%, #fff 56%,
+    #dbdde4 58%, #737683 62%, #393a40 69%, #222226 80%, #45464b);
+  border: 1px solid transparent;
+  animation: dock-rim var(--rim-duration, 8s) linear infinite;
+}
+.stage--dock .study-nav {
+  --dock-gap: clamp(4px, 1.2cqw, 7px);
+  --dock-padding: clamp(6px, 1.45cqw, 9px);
+  --rim-duration: 14s;
+  position: absolute;
+  inset: clamp(50%, 74%, 100% - 50px) auto auto 50%;
+  width: min(76%, 304px); translate: -50% -50%;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--dock-gap);
+  padding: var(--dock-padding) var(--dock-padding) calc(var(--dock-padding) + 4px);
+  border-radius: clamp(12px, 3.1cqw, 17px);
+  background: linear-gradient(#1b1b1e, #0c0c0e 48%, #111113) padding-box, var(--dock-rim) border-box;
+  box-shadow: inset 0 0 0 1px #000, inset 0 0 0 2px #ffffff0c, 0 4px #171719, 0 12px 28px #60607128;
+}
+.stage--dock .study-nav::before {
+  content: ""; position: absolute; left: var(--dock-padding); bottom: calc(var(--dock-padding) - 1px); height: 2px;
+  width: calc((100% - 2 * var(--dock-padding) - 3 * var(--dock-gap)) / 4);
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent 16%, #575962 28%, #f9f9fc 50%, #575962 72%, transparent 84%);
+  transform: translateX(calc(var(--index) * (100% + var(--dock-gap))));
+  transition: transform .42s var(--spring);
+}
+.stage--dock .nav-key {
+  display: grid; min-width: 0; padding: 0;
+  border-radius: clamp(8px, 2cqw, 10px);
+}
+.stage--dock .dock-key-face {
+  --key-face: #18181a;
+  display: grid; place-content: center; justify-items: center; gap: 3px;
+  min-height: clamp(44px, 11cqw, 54px); padding: 3px 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, var(--key-face), #080809 78%) padding-box, var(--dock-rim) border-box;
+  box-shadow: inset 0 1px 1px #ffffff18, inset 0 -2px #000, 0 3px 5px #000c;
+  font-size: clamp(10px, 2.2cqw, 11px);
+  font-weight: 500;
+  transition: transform .27s var(--spring);
+}
+.stage--dock .nav-key:nth-child(2) .dock-key-face { animation-delay: -1.7s; }
+.stage--dock .nav-key:nth-child(3) .dock-key-face { animation-delay: -3.4s; }
+.stage--dock .nav-key:nth-child(4) .dock-key-face { animation-delay: -5.1s; }
+.stage--dock .nav-key:is(:focus-visible,[aria-pressed="true"]) .dock-key-face { --key-face: #2b2b2f; }
+.stage--dock .nav-key .glyph {
+  width: clamp(17px, 5cqw, 22px); height: clamp(17px, 5cqw, 22px);
+}
+.stage--dock .line-icon {
+  width: 100%; height: 100%;
+  transition: rotate .34s var(--spring), transform .24s var(--spring);
+}
+@media (hover: hover) {
+  .stage--dock .nav-key:hover .dock-key-face { --key-face: #2b2b2f; transform: translateY(-7px); }
+  .stage--dock .nav-key:hover .glyph--compass > .line-icon { rotate: 82deg; }
+  .stage--dock .nav-key:hover :is(.glyph--home,.glyph--bookmark) > .line-icon { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-nav::before, .dock-key-face, .line-icon { transition: none; }
+  .stage--dock :is(.study-nav, .dock-key-face) { animation: none; }
+  .stage--dock .nav-key:hover .dock-key-face, .stage--dock .nav-key:hover .line-icon { transform: none; rotate: none; }
+}

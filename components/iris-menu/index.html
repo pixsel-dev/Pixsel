@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Iris Menu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./iris-menu.css">
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <main class="stage stage--iris">
+    <div class="iris-lens" aria-hidden="true"></div>
+    <span class="iris-readout" aria-hidden="true"></span>
+    <button class="iris-toggle" type="button" aria-expanded="false" aria-controls="iris-options">
+      <span>Menu</span><i aria-hidden="true"></i>
+    </button>
+    <div class="iris-options" id="iris-options" inert aria-hidden="true">
+      <nav class="study-nav" aria-label="Iris Menu"></nav>
+    </div>
+    <span class="sr-only" role="status"></span>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Build a split-flap navigation display with eight cells and four buttons labeled Home, Projects, Journal, and Contact. Give each moving card two faces, rotate it around its horizontal hinge with staggered timing and a small landing bounce, and settle instantly for reduced motion. Use a warm amber stage without an outline.

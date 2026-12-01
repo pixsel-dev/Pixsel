@@ -1,0 +1,1 @@
+Build a compact black dock with four equally sized keys, white navigation icons, and a moving metallic rim. Place it in the lower part of its container with space beneath it. Raise only the hovered key, move the selection marker when a key is selected, and respect reduced motion.

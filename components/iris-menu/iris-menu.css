@@ -1,0 +1,93 @@
+.glyph { position: relative; width: 24px; height: 24px; flex: 0 0 24px; display: block; }
+.glyph::before, .glyph::after { position: absolute; content: ""; }
+.stage--iris .glyph--grid::before { top: 4px; left: 4px; width: 6px; height: 6px; background: currentColor; box-shadow: 10px 0 currentColor, 10px 10px currentColor, 0 10px currentColor; }
+.glyph--case::before { inset: 7px 3px 3px; border: 1.7px solid; border-radius: 3px; }
+.glyph--case::after { inset: 3px 8px 16px; border: 1.7px solid; border-bottom: 0; border-radius: 3px 3px 0 0; }
+.stage--iris .glyph--book::before { inset: 3px 6px; border: 1.7px solid; border-radius: 2px; }
+.stage--iris .glyph--book::after { inset: 8px 9px auto; height: 1.5px; background: currentColor; box-shadow: 0 4px currentColor; }
+.stage--iris .glyph--mail::before { inset: 6px 3px; border: 1.7px solid; border-radius: 2px; }
+.stage--iris .glyph--mail::after { width: 8px; height: 8px; top: 5px; left: 8px; border-left: 1.6px solid; border-bottom: 1.6px solid; rotate: -45deg; }
+
+@font-face {
+  font-family: Neco;
+  src: url("./neco-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+.stage--iris { --serif: Neco, Georgia, serif; }
+
+/* Iris Menu */
+.stage--iris { background: #000; color: #fff; }
+.iris-lens {
+  position: absolute;
+  left: 70%; top: 51%; translate: -50% -50%;
+  width: min(52cqw,76cqh); aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid #ffffff35;
+}
+.iris-lens::before, .iris-lens::after {
+  position: absolute; content: ""; border-radius: 50%; border: 1px solid #ffffff21;
+}
+.iris-lens::before { inset: 13%; }
+.iris-lens::after { inset: 24%; }
+.iris-readout {
+  position: absolute; inset: auto 9% 12%;
+  font: 500 clamp(51px, 14.5cqw, 110px)/.8 var(--serif);
+  letter-spacing: -.08em;
+}
+.iris-toggle {
+  position: absolute; z-index: 4; top: clamp(13px, 7cqh, 28px); right: clamp(14px, 6cqw, 32px);
+  display: flex; align-items: center; gap: 9px; min-height: 38px; padding: 6px 9px 6px 12px;
+  border: 1px solid #ffffff91; border-radius: 6px; background: #000; color: #fff;
+  font-size: clamp(12px,2.8cqw,15px); font-weight: 600;
+  transition: background-color .24s, border-color .24s, color .24s;
+}
+.iris-toggle i {
+  position: relative; display: block; width: 20px; height: 20px; border: 1px solid #ffffff6b; border-radius: 50%;
+  transition: rotate .35s var(--spring), border-color .2s;
+}
+.iris-toggle i::before, .iris-toggle i::after {
+  position: absolute; content: ""; inset: calc(50% - .75px) 4px auto; height: 1.5px; background: currentColor;
+}
+.iris-toggle i::after { rotate: 90deg; }
+.iris-toggle:hover i { rotate: 90deg; }
+.iris-toggle[aria-expanded="true"] { background: #fff; color: #000; border-color: #0009; }
+.iris-toggle[aria-expanded="true"] i { rotate: 45deg; border-color: #0006; }
+.iris-options {
+  position: absolute; z-index: 2; inset: 0;
+  display: grid; align-items: center; padding: 41px clamp(14px, 7cqw, 44px) 12px;
+  pointer-events: none;
+  background: #fff; color: #000;
+  clip-path: circle(0 at var(--iris-x, 90%) var(--iris-y, 10%));
+  transition: clip-path .58s var(--ease);
+}
+.stage--iris[data-menu-open] .iris-options {
+  pointer-events: auto;
+  clip-path: circle(var(--iris-radius, 145%) at var(--iris-x, 90%) var(--iris-y, 10%));
+}
+.iris-options .study-nav { display: grid; align-content: center; gap: 1px; width: min(64%, 480px); }
+.iris-options .nav-key {
+  display: flex; align-items: center; gap: 7px; min-height: clamp(33px, 15cqh, 65px);
+  padding: 2px 8px; border-bottom: 1px solid #0004;
+  text-align: left;
+  font: 500 clamp(23px,8cqh,52px)/1 var(--serif);
+  letter-spacing: -.055em;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .17s, transform .33s var(--ease), color .17s, background-color .17s;
+}
+.iris-options .nav-key .glyph { scale: .9; }
+.stage--iris[data-menu-open] .nav-key { opacity: 1; transform: none; transition-delay: .10s; }
+.stage--iris[data-menu-open] .nav-key:nth-child(2) { transition-delay: .14s; }
+.stage--iris[data-menu-open] .nav-key:nth-child(3) { transition-delay: .18s; }
+.stage--iris[data-menu-open] .nav-key:nth-child(4) { transition-delay: .22s; }
+.iris-options .nav-key:is(:hover,:focus-visible,[aria-pressed="true"]) { background: #000; color: #fff; }
+
+@container (max-height: 230px) {
+  .iris-options { padding-block: 38px 7px; }
+  .iris-options .nav-key { min-height: clamp(23px, 15cqh, 33px); font-size: clamp(18px, 10cqh, 25px); }
+  .iris-options .nav-key .glyph { scale: .74; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iris-options, .iris-options .nav-key, .iris-toggle, .iris-toggle i { transition: none; }
+}
