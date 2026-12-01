@@ -1,0 +1,9 @@
+:root {
+  color-scheme: light;
+  color: #302a25;
+  background: #f3efe5;
+  font-family: system-ui, sans-serif;
+}
+
+body { height: 100vh; height: 100dvh; margin: 0; }
+.drift-demo { height: 100%; }

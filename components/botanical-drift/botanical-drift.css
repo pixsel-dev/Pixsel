@@ -1,0 +1,140 @@
+.botanical-drift {
+  --drift-paper: #f3efe5;
+  --drift-ink: #352a24;
+  --drift-line: #73584a;
+  height: 100%;
+  min-height: 0;
+  background: var(--drift-paper);
+  color: var(--drift-ink);
+}
+
+.drift-viewport {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y pinch-zoom;
+}
+.drift-viewport::-webkit-scrollbar { display: none; }
+
+.drift-viewport:focus-visible {
+  outline: 1px solid var(--drift-line);
+  outline-offset: -4px;
+}
+
+.drift-track { height: 380%; }
+
+.drift-stage {
+  position: sticky;
+  inset-block-start: 0;
+  container-type: size;
+  isolation: isolate;
+  height: var(--drift-height, 100vh);
+  overflow: clip;
+}
+
+.drift-column {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  width: var(--column-width);
+  gap: var(--drift-gap, 24px);
+  transform: translate3d(var(--column-x), var(--column-y), 0);
+  will-change: transform;
+}
+
+.drift-column figure { margin: 0; }
+.drift-column img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #e9dfd5;
+}
+
+.drift-heading {
+  position: absolute;
+  z-index: 1;
+  inset: 44% auto auto 50%;
+  width: max-content;
+  margin: 0;
+  color: var(--drift-ink);
+  font: 400 clamp(32px, min(10.25cqw, 20cqh), 144px)/.82 Georgia, serif;
+  letter-spacing: -.087em;
+  text-align: center;
+  opacity: var(--drift-title, 1);
+  transform: translate(-50%, calc(-50% + var(--drift-title-shift, 0px)));
+  pointer-events: none;
+}
+
+.drift-heading em {
+  display: block;
+  padding-inline-end: .1em;
+  font-weight: inherit;
+}
+
+.drift-controls {
+  position: absolute;
+  z-index: 2;
+  inset: auto auto clamp(6px, 2.7cqh, 28px) 50%;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.4cqw, 16px);
+  padding: 5px 8px;
+  transform: translateX(-50%);
+  background: var(--drift-paper);
+  color: var(--drift-ink);
+  font: 500 clamp(10px, 1.3cqw, 14px)/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.drift-progress {
+  width: clamp(24px, 8cqw, 84px);
+  height: 1px;
+  background: #cdbbae;
+}
+
+.drift-progress::after {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--drift-progress, 0));
+  transform-origin: left center;
+  background: var(--drift-line);
+  content: '';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-track { height: auto; }
+  .drift-stage {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 2vw, 24px);
+    height: auto;
+    padding: clamp(10px, 3vw, 40px);
+    container-type: normal;
+    overflow: visible;
+  }
+  .drift-column {
+    position: static;
+    align-content: start;
+    width: auto;
+    gap: clamp(8px, 2vw, 24px);
+    transform: none;
+  }
+  .drift-heading {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: auto;
+    margin: .08em auto .16em;
+    font-size: clamp(28px, 7vw, 76px);
+    opacity: 1;
+    transform: none;
+  }
+  .drift-heading em { display: inline; }
+  .drift-controls { display: none; }
+}

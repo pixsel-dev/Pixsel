@@ -1,0 +1,17 @@
+# Botanical Drift
+
+A sticky, scroll-driven gallery for square photographs. Three columns move at different rates and expand as the gallery scrolls. The title stays centered at the beginning. The gallery uses native wheel, touch, and keyboard scrolling and shows a regular grid when reduced motion is enabled.
+
+Serve this folder with an HTTP server to try the example. For an integration, load `botanical-drift.css`, give the mount element a height, then call `mountBotanicalDrift(element, artwork)`. Each artwork entry takes a `src` and an `alt`. The function returns a cleanup callback.
+
+The eight WebP tiles in `assets/` were generated with the built-in image tool from two contact sheets.
+
+## Image prompts
+
+### Flowers
+
+Use case: photorealistic-natural. Create one square contact sheet of four separate original square fine-art botanical macro photographs for a gallery. A perfectly aligned 2 by 2 array, tiles meet at exact midlines, no grid line, border, frame, layout graphics, text, or lettering. Every quadrant is independent and fills its square with its own background, no subject crossing midlines. Consistent art direction: dreamy analog 35 mm macro, softly backlit translucent petals, shallow focus, a slight optical movement smear, delicate fine grain, pale cream and blush backgrounds with a little sage and lavender, warm saturated centers, very graceful. Genuinely photographic, tactile, luminous, highly refined, no digital vector effect. Upper left: a mauve anemone seen in side profile, a fine stem arcs up and its wine dark center is in selective focus, pale ivory backdrop. Upper right: backlit butter yellow poppy, airy thin gold petal edges and orange stamens, luminous buttercream field. Lower left: apricot cosmos with a diagonal composition and thin stem against muted shell-pink, petals bloom softly out of focus around a clear pollen center. Lower right: rose pink sweet pea blossoms curving toward a cool lilac light on a quiet neutral mauve. Frame each main subject centrally with air so cropping the edge keeps it graceful. A consistent art direction across four distinct photographs.
+
+### Butterflies
+
+Use case: photorealistic-natural. Create one square contact sheet of four separate original square fine-art butterfly macro photographs. Perfectly aligned 2 by 2 array with tiles meeting at the exact midlines, no gutter, grid line, border, text, or lettering. Each quadrant is an independent scene and fills its square. Art direction: luminous softly backlit analog 35 mm macro photography with natural gossamer butterfly wings, delicate fine grain, slightly diffused lens, shallow focus, gentle optical motion blur only on outer wing edges. Cream, blush, golden apricot, pearl and sage backgrounds. Photographic and quietly expressive, strong wing shape and a few sharply readable veins with soft luminous falloff. Upper left a pale blue morpho with wings open in a misty lavender and ice blue field, well framed. Upper right a white cabbage butterfly resting behind the tip of a pink flower, translucent cream wings inked with a few small sepia marks, warm off-white. Lower left a side profile of a burnt orange and amber small tortoiseshell with wings half open, ivory and peach. Lower right a cream swallowtail with smoky fine wing markings and soft green depth of field. One butterfly per image, no doubled anatomies, no subject crossing midlines. Keep subjects central enough for square crops. Make the scenes complement soft-focus botanical macro photography.
