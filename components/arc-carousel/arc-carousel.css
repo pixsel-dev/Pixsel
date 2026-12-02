@@ -1,0 +1,91 @@
+.arc-carousel {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  color: #f6f3ee;
+}
+
+.arc-track {
+  --card-width: min(24cqw, 34cqh, 364px);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: clamp(720px, 92cqw, 1440px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+
+.arc-track.is-dragging { cursor: grabbing; }
+
+.arc-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card-width);
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  translate: -50% -50%;
+  overflow: hidden;
+  border-radius: clamp(10px, 1.35cqw, 22px);
+  background: #151410;
+  backface-visibility: hidden;
+}
+
+.arc-card:not([data-current]) { visibility: hidden; }
+.arc-track.is-ready .arc-card:not([data-offstage]) { visibility: visible; }
+.arc-card[data-offstage] { pointer-events: none; }
+.arc-card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.arc-card::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #fff2; content: ""; pointer-events: none; }
+
+.arc-controls {
+  position: absolute;
+  z-index: 10;
+  inset: auto 0 clamp(18px, 8cqh, 86px);
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.arc-controls button {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 3.5cqw, 52px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #fff6;
+  border-radius: 50%;
+  background: #080808;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color .2s, background-color .2s, border-color .2s, scale .2s;
+}
+
+.arc-controls span {
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1.5px solid;
+  border-block-start: 1.5px solid;
+  translate: -1px 0;
+  rotate: 45deg;
+}
+
+.arc-controls [data-step="-1"] span { translate: 1px 0; rotate: -135deg; }
+.arc-controls button:is(:hover, :focus-visible) { color: #000; border-color: #f6f3ee; background: #f6f3ee; }
+.arc-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.arc-controls button:active { scale: .93; }
+.arc-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+
+@container (max-width: 620px) {
+  .arc-track { --card-width: min(52cqw, 36cqh, 248px); }
+  .arc-card { top: 47%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-controls button { transition: none; }
+}

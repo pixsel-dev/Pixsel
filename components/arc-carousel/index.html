@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Arc Carousel</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./arc-carousel.css">
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <main class="arc-carousel" aria-label="Botanical image carousel">
+    <div class="arc-track">
+      <figure class="arc-card"><img src="../botanical-drift/assets/anemone.webp" alt="A pink anemone in soft light" draggable="false"></figure>
+      <figure class="arc-card" data-current><img src="../botanical-drift/assets/blue-morpho.webp" alt="A blue morpho among lavender flowers" fetchpriority="high" draggable="false"></figure>
+      <figure class="arc-card"><img src="../botanical-drift/assets/cosmos.webp" alt="A peach cosmos with translucent petals" draggable="false"></figure>
+      <figure class="arc-card"><img src="../botanical-drift/assets/swallowtail.webp" alt="A swallowtail butterfly over field flowers" draggable="false"></figure>
+      <figure class="arc-card"><img src="../botanical-drift/assets/poppy.webp" alt="A sunlit yellow poppy" draggable="false"></figure>
+      <figure class="arc-card"><img src="../botanical-drift/assets/tortoiseshell.webp" alt="An orange tortoiseshell butterfly on blossoms" draggable="false"></figure>
+      <figure class="arc-card"><img src="../botanical-drift/assets/sweet-pea.webp" alt="Pink sweet pea flowers" draggable="false"></figure>
+      <figure class="arc-card"><img src="../botanical-drift/assets/white-butterfly.webp" alt="A white butterfly perched on a pink flower" draggable="false"></figure>
+    </div>
+    <div class="arc-controls">
+      <button type="button" data-step="-1" aria-label="Previous image"><span aria-hidden="true"></span></button>
+      <button type="button" data-step="1" aria-label="Next image"><span aria-hidden="true"></span></button>
+    </div>
+    <p class="arc-status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+</body>
+</html>
