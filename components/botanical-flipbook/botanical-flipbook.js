@@ -134,7 +134,9 @@ async function start() {
   }
 
   book.addEventListener('pagechange', updateControls);
-  book.addEventListener('ready', () => { message.hidden = true; });
+  book.addEventListener('ready', () => {
+    if (window.parent !== window) window.parent.postMessage('pixsel:preview-ready', '*');
+  }, {once: true});
   previous.addEventListener('click', () => book.prev());
   next.addEventListener('click', () => book.next());
   updateControls();
@@ -143,4 +145,6 @@ async function start() {
 start().catch(error => {
   console.error(error);
   message.textContent = 'The book could not load. Refresh to try again.';
+  message.hidden = false;
+  if (window.parent !== window) window.parent.postMessage('pixsel:preview-failed', '*');
 });

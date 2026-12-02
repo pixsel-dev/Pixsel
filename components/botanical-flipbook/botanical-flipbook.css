@@ -24,6 +24,7 @@
 }
 
 .book-viewer [data-leafthrough]:focus-visible { outline: 1px solid #684756a8; outline-offset: 4px; }
+.book-viewer [data-leafthrough] > canvas { transition: none !important; }
 
 .book-controls {
   position: relative;
