@@ -1,0 +1,93 @@
+@font-face {
+  font-family: Neco;
+  src: url("./assets/neco-medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+.book-stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: clamp(14px, 2.6dvh, 30px);
+  min-height: 100dvh;
+  padding: clamp(16px, 5dvh, 50px) clamp(14px, 3.5vw, 56px) clamp(16px, 4dvh, 44px);
+  background: radial-gradient(ellipse at 50% 38%, #f4ebe2 0%, #e9ddd3 46%, #d3beb5 100%);
+}
+
+.book-viewer {
+  align-self: center;
+  width: min(1140px, 100%);
+  height: min(73dvh, 750px);
+}
+
+.book-viewer [data-leafthrough]:focus-visible { outline: 1px solid #684756a8; outline-offset: 4px; }
+
+.book-controls {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 44px minmax(66px, auto) 44px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid #68475652;
+  border-radius: 30px;
+  background: #eee3da;
+}
+
+.book-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color .18s, color .18s;
+}
+
+.book-controls button:not(:disabled):is(:hover, :focus-visible) { background: #4b303f; color: #f9eee2; }
+.book-controls button:focus-visible { outline: 2px solid #684756; outline-offset: 2px; }
+.book-controls button:disabled { cursor: default; opacity: .27; }
+.book-controls button span {
+  width: 8px;
+  height: 8px;
+  border-block-start: 1.5px solid;
+  border-inline-end: 1.5px solid;
+  translate: -1px 0;
+  rotate: 45deg;
+}
+.book-controls [data-previous] span { translate: 1px 0; rotate: -135deg; }
+.book-position { text-align: center; font-variant-numeric: tabular-nums; }
+
+.book-message {
+  position: absolute;
+  z-index: 2;
+  top: 46%;
+  inset-inline: 16px;
+  margin: 0 auto;
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #f5ebe1;
+}
+
+@media (max-width: 620px) {
+  .book-stage { padding-inline: 12px; }
+  .book-viewer { height: min(68dvh, 620px); }
+}
+
+@media (max-height: 400px) {
+  .book-stage { gap: 4px; padding-block: 5px 6px; }
+  .book-viewer { height: calc(100dvh - 68px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-controls button { transition: none; }
+}
